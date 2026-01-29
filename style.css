@@ -1,0 +1,84 @@
+﻿body {
+font-family: "Comic Sans MS", Arial, sans-serif;
+background: linear-gradient(to bottom, #d9ecff, #f2f7ff);
+margin: 0;
+padding: 0;
+}
+
+
+.menu {
+background: #0066cc;
+padding: 15px;
+text-align: center;
+}
+
+.menu a {
+color: white;
+margin: 0 15px;
+font-size: 20px;
+text-decoration: none;
+font-weight: bold;
+}
+
+.menu a:hover {
+color: #ffdd55;
+}
+
+
+.container {
+background: white;
+width: 90%;
+max-width: 600px;
+margin: 20px auto;
+padding: 20px;
+border-radius: 15px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+text-align: center;
+}
+
+
+.page-image {
+width: 200px;
+margin: 20px auto;
+display: block;
+border-radius: 12px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+input, button {
+width: 80%;
+max-width: 300px;
+padding: 10px;
+font-size: 20px;
+margin-top: 10px;
+border-radius: 10px;
+}
+
+button {
+background: #0066cc;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+button:hover {
+background: #004c99;
+}
+
+/* СЧЁТЧИК И ТАЙМЕР */
+#score, #timer {
+font-size: 22px;
+font-weight: bold;
+margin: 10px 0;
+}
+
+#score { color: green; }
+#timer { color: #cc0000; }
+
+/* РЕЗУЛЬТАТ */
+#result {
+font-size: 22px;
+font-weight: bold;
+margin-top: 10px;
+}

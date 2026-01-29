@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Задачки</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js"></script>
+</head>
+<body>
+
+<div class="menu">
+<a href="index.html">Главная</a>
+<a href="page2.html">Числа</a>
+<a href="page3.html">Примеры</a>
+<a href="page4.html">Умножение</a>
+<a href="page5.html">Задачки</a>
+</div>
+
+<div class="container">
+
+<h2>Весёлые задачки</h2>
+
+<img src="page5.jpg" class="page-image">
+
+<div id="score"></div>
+<div id="timer"></div>
+
+<p id="task"></p>
+
+<input id="answer" placeholder="Ответ">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+showScore();
+
+const tasks = [
+{ q: "У Маши было 5 яблок. Она съела 2. Сколько осталось?", a: 3 },
+{ q: "У котёнка 3 клубка. Ему дали ещё 4. Сколько стало?", a: 7 },
+{ q: "Петя нашёл 2 конфеты, а потом ещё 2. Сколько всего?", a: 4 },
+{ q: "У зайца было 6 морковок. Он отдал 3. Сколько осталось?", a: 3 }
+];
+
+let correct;
+
+function generateTask() {
+let t = tasks[Math.floor(Math.random()*tasks.length)];
+
+correct = t.a;
+
+document.getElementById("task").innerHTML = t.q;
+document.getElementById("answer").value = "";
+document.getElementById("result").innerHTML = "";
+
+startTimer(generateTask);
+}
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === correct) success(generateTask);
+else fail();
+}
+
+generateTask();
+</script>
+
+</body>
+</html>
+

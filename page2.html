@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Числа словами</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js"></script>
+</head>
+<body>
+
+<div class="menu">
+<a href="index.html">Главная</a>
+<a href="page2.html">Числа</a>
+<a href="page3.html">Примеры</a>
+<a href="page4.html">Умножение</a>
+<a href="page5.html">Задачки</a>
+</div>
+
+<div class="container">
+
+<h2>Напиши число цифрами</h2>
+
+<img src="page2.jpg" class="page-image">
+
+<div id="score"></div>
+<div id="timer"></div>
+
+<p id="task"></p>
+
+<input id="answer" placeholder="Введите число">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+showScore();
+
+const numbers = {
+"один": 1, "два": 2, "три": 3, "четыре": 4, "пять": 5,
+"шесть": 6, "семь": 7, "восемь": 8, "девять": 9, "десять": 10
+};
+
+let currentWord;
+
+// Генерация задания
+function generateTask() {
+let words = Object.keys(numbers);
+currentWord = words[Math.floor(Math.random() * words.length)];
+
+document.getElementById("task").innerHTML =
+"Число словами: <b>" + currentWord + "</b>";
+
+document.getElementById("answer").value = "";
+document.getElementById("result").innerHTML = "";
+
+startTimer(generateTask);
+}
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === numbers[currentWord]) success(generateTask);
+else fail();
+}
+
+generateTask();
+</script>
+
+</body>
+</html>

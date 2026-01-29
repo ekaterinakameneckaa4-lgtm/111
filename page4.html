@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Умножение</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js"></script>
+</head>
+<body>
+
+<div class="menu">
+<a href="index.html">Главная</a>
+<a href="page2.html">Числа</a>
+<a href="page3.html">Примеры</a>
+<a href="page4.html">Умножение</a>
+<a href="page5.html">Задачки</a>
+</div>
+
+<div class="container">
+
+<h2>Таблица умножения</h2>
+
+<img src="page4.png" class="page-image">
+
+<div id="score"></div>
+<div id="timer"></div>
+
+<table>
+<script>
+for (let i = 1; i <= 10; i++) {
+document.write("<tr>");
+for (let j = 1; j <= 10; j++) {
+document.write(`<td>${i*j}</td>`);
+}
+document.write("</tr>");
+}
+</script>
+</table>
+
+<h3>Реши пример</h3>
+
+<p id="task"></p>
+
+<input id="answer" placeholder="Ответ">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+showScore();
+
+let correct;
+
+function generateTask() {
+let a = Math.floor(Math.random()*10)+1;
+let b = Math.floor(Math.random()*10)+1;
+
+correct = a * b;
+
+document.getElementById("task").innerHTML = `${a} × ${b} = ?`;
+document.getElementById("answer").value = "";
+document.getElementById("result").innerHTML = "";
+
+startTimer(generateTask);
+}
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === correct) success(generateTask);
+else fail();
+}
+
+generateTask();
+</script>
+
+</body>
+</html>
+
